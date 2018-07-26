@@ -7,6 +7,8 @@ Best practice is to have a clean copy of the model to refer to. For each set up 
 ```bash 
 alias genmake2='/home/hb1g13/MITgcm/MITgcm/tools/genmake2'
 ```
+
+![http://mitgcm.readthedocs.io/en/latest/_images/scales.png](http://mitgcm.readthedocs.io/en/latest/_images/scales.png)
 ## A bit about the setup
 
 The southern ocean has complex non-linear dynamics which require
