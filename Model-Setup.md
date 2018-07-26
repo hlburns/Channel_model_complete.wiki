@@ -100,9 +100,9 @@ A wee while late you have an executable **mitgcmuv** which you will need to move
 
 [Gendata_Nchannel.py](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/Gendata_Nchannel.py) generates binary and netCDF files of the model grid and forcing files (wind, heat flux etc) as well as the sponge layer mask. To see in detail the forcing generated and rationale behind it please refer to the ipython notebook Gendata_Nchannel.ipynb
 
-Writebin.py is used in order to write the mitgcm binaries in the correct format.
+Writebin.py is used in order to write the MITgcm binaries in the correct format.
 
-** This script should be ran in the rundirectory on a login node of HPC system to be used**
+** This script should be run in the run directory on a login node of HPC system to be used**
 
 ## data files
 
