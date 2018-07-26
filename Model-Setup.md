@@ -48,6 +48,18 @@ This version is intended to implement MPI parallelism.
 
 ## Compiling
 
+1. Check code files like packages.conf have packages turned on etc
+2. Check code folder contains hear file expected
+3. Go to build directory
+4. Run the following commands
+```bash
+make CLEAN
+genmake2 --mpi --mods=../code ../optfile=../linux_opt_file 
+make depend 
+make
+```
+
+A wee while late you have an executable **mitgcmuv** which you will need to move to your run directory symbolic link to.
 
 
 ## Input files
