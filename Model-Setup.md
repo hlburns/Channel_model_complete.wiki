@@ -61,7 +61,7 @@ In the code directory we will define the domanin size in SIZE.h:
      &           Ny  = sNy*nSy*nPy,
      &           Nr  =  30) c numer of dept lvls
 ```
-We've chosen an x,y,z domain of 800 x 400 x 30 grid points. 
+We've chosen an x,y,z domain of 800 x 400 x 30 grid points. We're going to run on **8** nodes with **16** cores ( 128 cores)
 The three-dimensional domain is comprised of nPx*nSx blocks of size sNx along one axis nPy*nSy blocks of size sNy along another axis and one block of size Nz along the final axis. Blocks have overlap regions of size OLx and OLy along the along the dimensions that are subdivided.
 
 packages.conf defined packages to be included:
@@ -116,3 +116,17 @@ Writebin.py is used in order to write the MITgcm binaries in the correct format.
 
 
 ## Running the model
+
+In the run directory, you will have your input files alongside files in a format such as [sample run dir](https://github.com/hlburns/PhD/tree/master/MITgcm_setup/sample_rundir) as well as your executable mitgcmuv
+
+Depending on your HPC system the model will have to be run in chained jobs, the system we used allowed us to run 12 hours at a time. This required the model to run in 20-year chunks. Writing all the data files on job submission files for this is tedious so I have included starter files in each directory and [bash scripts](https://github.com/hlburns/PhD/tree/master/MITgcm_setup/sample_rundir/Scripts) to auto-generate the required files. 
+
+After auto-generating the required files. You can batch submit jobs e.g. for SLURM [this bash script](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/sample_rundir/subs) will autorun the first 20 jobs.
+
+This submits each [job file](https://github.com/hlburns/PhD/tree/master/MITgcm_setup/sample_rundir/job_files) which will:
+1. Calls the [next files](https://github.com/hlburns/PhD/tree/master/MITgcm_setup/sample_rundir/next_files) - 
+      * this call the [tidy file](https://github.com/hlburns/PhD/tree/master/MITgcm_setup/sample_rundir/tidy_files) which creates a directory named by the model years and moves the output to that directory.
+       * then removes the STDERR
+       * then copies the pickup file to the run directory and links the corresponding [Data file](https://github.com/hlburns/PhD/tree/master/MITgcm_setup/sample_rundir/data_files) denote timestep to start from, which must change with each job.
+
+2.  Runs the MITgcm models next run
