@@ -94,6 +94,25 @@ make
 A wee while late you have an executable **mitgcmuv** which you will need to move to your run directory symbolic link to.
 
 
-## Input files
+## [Input files](https://github.com/hlburns/PhD/tree/master/MITgcm_setup/FlatSponge/input)
+
+### Grid and forcing files
+
+[Gendata_Nchannel.py](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/Gendata_Nchannel.py) generates binary and netCDF files of the model grid and forcing files (wind, heat flux etc) as well as the sponge layer mask. To see in detail the forcing generated and rationale behind it please refer to the ipython notebook Gendata_Nchannel.ipynb
+
+Writebin.py is used in order to write the mitgcm binaries in the correct format.
+
+** This script should be ran in the rundirectory on a login node of HPC system to be used**
+
+## data files
+
+* [data](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/data) - Runtime flags
+* [eedata](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/eedata) - Allows debugging
+* [data.pkg](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/data.pkg) - Packages on/off
+* [data.mnc](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/data.mnc) - netCDF options
+* [data.layers](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/data.layers) - layers options
+* [data.rbcs](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/data.rbcs) - Sponge layer options (mask file, relaxation time scale)
+* [data.diagnostics](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/input/data.diagnostics) - Output of model diagnostics
+
 
 ## Running the model
