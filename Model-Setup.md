@@ -24,8 +24,8 @@ An example optimization file can be found [here](https://github.com/hlburns/PhD/
 Derived from linux_amd64_ifort example but Should work fine on EM64T and other AMD64 compatible Intel systems
 
 1. Processor-specific flags:
-        1. for more speed on Core2 processors replace -xW with -xT
-        2. for more speed on Pentium4 based EM64T processors replace -xW with -xP
+..1. for more speed on Core2 processors replace -xW with -xT
+..2. for more speed on Pentium4 based EM64T processors replace -xW with -xP
 
 2. For more speed, provided your data size doesn't exceed 2GB you can
  remove -fPIC which carries a performance penalty of 2-6%.
