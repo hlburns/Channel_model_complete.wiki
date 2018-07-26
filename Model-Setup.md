@@ -1,7 +1,12 @@
-# Model Set Up
+# [Model Set Up](https://github.com/hlburns/PhD/tree/master/MITgcm_setup)
 
 The model code used is the Massachusetts Institute of Technology general circulation model (MITgcm) (Marshall 1997). The MITgcm is a finite volume primitive equation model solving the incompressible Navier-Stokes equations. The MITgcm can be downloaded [here](https://github.com/MITgcm/MITgcm).
 
+Best practice is to have a clean copy of the model to refer to. For each set up then have a folder with a code, buid and input directory along with an opt file. I like to even alias the genmake command so I can just leave that with the original model code.
+
+```bash 
+alias genmake2='/home/hb1g13/MITgcm/MITgcm/tools/genmake2'
+```
 ## A bit about the setup
 
 The southern ocean has complex non-linear dynamics which require
@@ -24,8 +29,8 @@ An example optimization file can be found [here](https://github.com/hlburns/PhD/
 Derived from linux_amd64_ifort example but Should work fine on EM64T and other AMD64 compatible Intel systems
 
 1. Processor-specific flags:
-..1. for more speed on Core2 processors replace -xW with -xT
-..2. for more speed on Pentium4 based EM64T processors replace -xW with -xP
+        * for more speed on Core2 processors replace -xW with -xT
+        * for more speed on Pentium4 based EM64T processors replace -xW with -xP
 
 2. For more speed, provided your data size doesn't exceed 2GB you can
  remove -fPIC which carries a performance penalty of 2-6%.
@@ -33,13 +38,17 @@ Derived from linux_amd64_ifort example but Should work fine on EM64T and other A
 3. Provided that the libraries you link to are compiled with -fPIC this opt file should work.
 
 4. You can replace -fPIC with -mcmodel=medium which may perform faster
-than -fPIC and still support data sizes over 2GB per process but all# the libraries you link to must be compiled with -fPIC or -mcmodel=medium# e) Changed from -O3 to -O2 to avoid buggy Intel v.10 compilers. Speed impact appears to be minimal.
+than -fPIC and still support data sizes over 2GB per process but all the libraries you link to must be compiled with -fPIC or -mcmodel=medium 
+
+5. Changed from -O3 to -O2 to avoid buggy Intel v.10 compilers. Speed impact appears to be minimal.
 
 This version is intended to implement MPI parallelism.
 
 ## Model files
 
 ## Compiling
+
+
 
 ## Input files
 
