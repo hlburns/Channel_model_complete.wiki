@@ -16,6 +16,29 @@ Gendata.py is an example python script generating the model grid and forcing for
 
 ## Optimization
 
+An example optimization file can be found [here](https://github.com/hlburns/PhD/blob/master/MITgcm_setup/FlatSponge/linux_mobilis_opt_avx) this is based off example opt files included in the MITgcm (outlined [here](http://mitgcm.org/public/r2_manual/final/online_documents/node96.html#SECTION00442100000000000000)) and years of experience coming from Jeff Blundell and then altered for the exact system used. 
+
+
+### Specifics
+
+Derived from linux_amd64_ifort example but Should work fine on EM64T and other AMD64 compatible Intel systems
+a) Processor-specific flags:
+    1) for more speed on Core2 processors replace -xW with -xT
+    2) for more speed on Pentium4 based EM64T processors replace -xW with -xP
+
+b) For more speed, provided your data size doesn't exceed 2GB you can
+ remove -fPIC which carries a performance penalty of 2-6%.
+
+c) Provided that the libraries you link to are compiled with -fPIC this
+ opt file should work.
+
+d) You can replace -fPIC with -mcmodel=medium which may perform faster
+than -fPIC and still support data sizes over 2GB per process but all# the libraries you link to must be compiled with -fPIC or -mcmodel=medium# e) Changed from -O3 to -O2 to avoid buggy Intel v.10 compilers. Speed impact appears to be minimal.
+
+This version is intended to implement MPI parallelism.
+
+## Model files
+
 ## Compiling
 
 ## Input files
