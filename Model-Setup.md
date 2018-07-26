@@ -44,8 +44,40 @@ than -fPIC and still support data sizes over 2GB per process but all the librari
 
 This version is intended to implement MPI parallelism.
 
-## Model files
+## [Model files](https://github.com/hlburns/PhD/tree/master/MITgcm_setup/FlatSponge/code)
 
+In the code directory we will define the domanin size in SIZE.h:
+```FORTRAN
+      PARAMETER (
+     &           sNx =  50, 
+     &           sNy =  50,
+     &           OLx =   4,
+     &           OLy =   4,
+     &           nSx =   1,
+     &           nSy =   1,
+     &           nPx =   16,
+     &           nPy =   8,
+     &           Nx  = sNx*nSx*nPx,
+     &           Ny  = sNy*nSy*nPy,
+     &           Nr  =  30) c numer of dept lvls
+```
+We've chosen an x,y,z domain of 800 x 400 x 30 grid points. 
+The three-dimensional domain is comprised of nPx*nSx blocks of size sNx along one axis nPy*nSy blocks of size sNy along another axis and one block of size Nz along the final axis. Blocks have overlap regions of size OLx and OLy along the along the dimensions that are subdivided.
+
+packages.conf defined packages to be included:
+
+This set up uses:
+
+* gfd - This is predefined group of standard packagesgfd : mom_common mom_fluxform mom_vecinv generic_advdiff debug mdsio rw monitor
+* mnc - net cdf output
+* timeave - timeaveraging 
+* diagnostics - diagnostics package for file outputs
+* cd_code - used to fix a computational mode which is sometimes excited when the Coriolis force is
+exactly aligned with a relatively low-resolution lat-lon grid.
+* rbcs - northern boundary sponge layer
+* layers - for calculation of isothermal streamfuction
+
+You make need to edit the header files for these packages for example the layers package needs the number of layers defined here, 
 ## Compiling
 
 1. Check code files like packages.conf have packages turned on etc
